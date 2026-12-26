@@ -1,7 +1,7 @@
 /* ==========================================================================
-   OPAL LAND — Interactive Relic Codex (4 Legendaries + 3 Spheres)
+   OPAL LAND — Interactive Relic Codex (4 Legendaries)
    Multi-layered faceted crystalline SVG emblems, ARIA tablist navigation,
-   filter-aware URL sync, and horizontal scroll reveal on mobile.
+   URL deep-link sync, and horizontal scroll reveal on mobile.
    ========================================================================== */
 
 import { RELICS } from './data.js';
@@ -56,35 +56,6 @@ const RELIC_SVGS = {
     <polygon points="26,38 30,36 31,40 27,42" fill="#F1F8F7" fill-opacity="0.92"/>
     <path d="M14 23C16 15 24 11 32 12" stroke="currentColor" stroke-width="1.5" stroke-opacity="0.55" stroke-linecap="round"/>
     <path d="M38 52C46 51 52 44 53 36" stroke="currentColor" stroke-width="1.5" stroke-opacity="0.55" stroke-linecap="round"/>
-  </svg>`,
-
-  /* Multi-faceted emerald crystal orb with orbital ring */
-  emerald_sphere: `<svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
-    <ellipse cx="32" cy="32" rx="26" ry="11" transform="rotate(-24 32 32)" stroke="currentColor" stroke-width="1.4" stroke-opacity="0.48"/>
-    <circle cx="32" cy="32" r="19" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="1.8"/>
-    <polygon points="32,14 45,25 41,45 23,45 19,25" fill="currentColor" fill-opacity="0.28" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
-    <polygon points="32,14 45,25 32,30 19,25" fill="#F1F8F7" fill-opacity="0.32"/>
-    <polygon points="32,30 45,25 41,45 32,41" fill="currentColor" fill-opacity="0.22"/>
-    <polygon points="32,20 38,27 32,40 26,27" fill="#F1F8F7" fill-opacity="0.55"/>
-  </svg>`,
-
-  /* Armored faceted obsidian orb with violet runic core */
-  obsidian_sphere: `<svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
-    <polygon points="32,9 48,16 55,32 48,48 32,55 16,48 9,32 16,16" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>
-    <polygon points="32,15 44,21 49,32 44,43 32,49 20,43 15,32 20,21" fill="#071314" fill-opacity="0.45" stroke="currentColor" stroke-width="1.3" stroke-opacity="0.65"/>
-    <polygon points="32,19 42,32 32,45 22,32" fill="currentColor" fill-opacity="0.45" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-    <polygon points="32,19 42,32 32,31" fill="#F1F8F7" fill-opacity="0.35"/>
-    <polygon points="32,26 36,32 32,38 28,32" fill="#F1F8F7" fill-opacity="0.9"/>
-  </svg>`,
-
-  /* Oceanic vortex pearl sphere with swirling currents & droplet crest */
-  water_sphere: `<svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
-    <circle cx="32" cy="32" r="21" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="1.8"/>
-    <path d="M13 36C18 30 25 30 32 35C39 40 46 39 51 33C49 44 41 52 32 52C22 52 15 45 13 36Z" fill="currentColor" fill-opacity="0.34"/>
-    <path d="M16 29C22 23 29 24 35 29C41 34 46 33 50 28" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-    <path d="M32 15C35 20 38 22 38 26A6 6 0 0 1 26 26C26 22 29 20 32 15Z" fill="currentColor" fill-opacity="0.42" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
-    <circle cx="24" cy="21" r="2.8" fill="#F1F8F7" fill-opacity="0.82"/>
-    <circle cx="29" cy="18" r="1.2" fill="#F1F8F7" fill-opacity="0.7"/>
   </svg>`,
 };
 
