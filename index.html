@@ -2,639 +2,899 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#1a1218" />
-  <title>Opal Land — уютный Minecraft SMP</title>
-  <meta name="description" content="Opal Land — уютный Minecraft SMP. Сезон 2 уже идёт: ванильное SMP без /home и /rtp, легендарные оружия, милое сообщество. IP: opalland.20tps.ru" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#071314" />
+  <title>Opal Land — Minecraft SMP 1.21.11 · PvP и Safe миры, легендарки и голосовой чат</title>
+  <meta name="description" content="Opal Land — честный Minecraft SMP на Java 1.21.11 без pay-to-win и лицензии. Два мира (PvP SMP и Safe SMP), 4 легендарных оружия с лимитом 3 крафта, 3 сферы, кланы, mcMMO и Simple Voice Chat. IP: opalland.20tps.ru" />
 
-  <!-- SEO -->
+  <!-- Canonical & OpenGraph -->
   <link rel="canonical" href="https://blinoed-uwu.github.io/opalland-ru/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Opal Land" />
-  <meta property="og:title" content="Opal Land — уютный Minecraft SMP" />
-  <meta property="og:description" content="Чистое выживание без лишнего. Java 1.21.11, милое сообщество, античит, голосовой чат. IP: opalland.20tps.ru" />
+  <meta property="og:locale" content="ru_RU" />
+  <meta property="og:title" content="Opal Land — Minecraft SMP 1.21.11 · PvP & Safe миры" />
+  <meta property="og:description" content="Два мира с отдельным инвентарём, 4 уникальных легендарки (лимит 3 на сервер), 3 сферы, Simple Voice Chat и вход без лицензии. IP: opalland.20tps.ru" />
   <meta property="og:url" content="https://blinoed-uwu.github.io/opalland-ru/" />
   <meta property="og:image" content="https://blinoed-uwu.github.io/opalland-ru/assets/og-scene.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Opal Land — уютный Minecraft SMP. Пиксельный ночной пейзаж с розовой луной и вишнёвыми деревьями" />
-  <meta property="og:locale" content="ru_RU" />
+  <meta property="og:image:alt" content="Opal Land — Minecraft SMP 1.21.11. Изумрудно-опаловый логотип и IP opalland.20tps.ru" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Opal Land — уютный Minecraft SMP" />
-  <meta name="twitter:description" content="Чистое выживание без лишнего. IP: opalland.20tps.ru" />
+  <meta name="twitter:title" content="Opal Land — Minecraft SMP 1.21.11" />
+  <meta name="twitter:description" content="PvP SMP и Safe SMP, 4 легендарки, 3 сферы, Simple Voice Chat. IP: opalland.20tps.ru" />
   <meta name="twitter:image" content="https://blinoed-uwu.github.io/opalland-ru/assets/og-scene.png" />
 
   <!-- Icons -->
-  <link rel="icon" href="assets/avatar.jpg?v=3" type="image/jpeg" />
-  <link rel="apple-touch-icon" href="assets/avatar.jpg?v=3" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="alternate icon" href="assets/avatar.jpg" type="image/jpeg" />
+  <link rel="apple-touch-icon" href="assets/avatar.jpg" />
 
+  <!-- Preconnect & Native Cyrillic Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="preconnect" href="https://api.mcsrvstat.us" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=VT323&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://api.mcstatus.io" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Unbounded:wght@500;700;800&display=swap" rel="stylesheet" />
 
-  <!-- Critical asset preloads -->
-  <link rel="preload" as="image" href="assets/bg.jpg" fetchpriority="high" />
+  <!-- Modular Styles -->
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
 
-  <link rel="stylesheet" href="css/style.css" />
-  <link rel="stylesheet" href="css/animations.css" />
-
-  <!-- No-JS fallback: reveal animations depend on JS, show everything without it -->
-  <noscript>
-    <style>
-      .reveal{opacity:1}
-      #serverStatus{display:none}
-    </style>
-  </noscript>
-
-  <!-- Structured data -->
+  <!-- Structured Data -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "Opal Land",
-    "url": "https://blinoed-uwu.github.io/opalland-ru/",
-    "logo": "https://blinoed-uwu.github.io/opalland-ru/assets/avatar.jpg",
-    "description": "Уютный Minecraft SMP сервер. Чистое выживание, Java 1.21.11.",
-    "sameAs": [
-      "https://t.me/opal_land",
-      "https://discord.gg/sgVRyRgncg"
+    "@graph": [
+      {
+        "@type": "Organization",
+        "name": "Opal Land",
+        "url": "https://blinoed-uwu.github.io/opalland-ru/",
+        "logo": "https://blinoed-uwu.github.io/opalland-ru/assets/avatar.jpg",
+        "description": "Minecraft SMP сервер на Java 1.21.11 с двумя мирами (PvP SMP и Safe SMP), 4 легендарными оружиями, 3 сферами и Simple Voice Chat.",
+        "sameAs": [
+          "https://t.me/opal_land",
+          "https://discord.gg/sgVRyRgncg"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Нужна ли лицензия Minecraft, чтобы зайти на Opal Land?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Нет, лицензия не обязательна. Сервер поддерживает вход с любого Java-лаунчера на версии 1.21.11 (и 1.21+) с регистрацией через /register."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Какой IP-адрес у сервера Opal Land?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "IP сервера: opalland.20tps.ru (Java Edition 1.21.11)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Сколько раз можно скрафтить легендарное оружие?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "На каждую из 4 легендарок (Ледяная Скорбь, Молот Бури, Клинок Рагнарёка, Пожиратель Душ) действует лимит — 3 создания на весь сервер."
+            }
+          }
+        ]
+      }
     ]
   }
   </script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+  <div id="topSentinel" aria-hidden="true"></div>
 
-  <!-- Пиксельное небо -->
-  <div class="sky-layer" aria-hidden="true"></div>
+  <!-- Inline SVG Sprite (crisp 1.75px vector icons, Safari/WebKit safe) -->
+  <svg width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+    <symbol id="ic-copy" viewBox="0 0 24 24">
+      <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+    </symbol>
+    <symbol id="ic-refresh" viewBox="0 0 24 24">
+      <path d="M21 12a9 9 0 1 1-2.64-6.36"></path>
+      <polyline points="21 3 21 9 15 9"></polyline>
+    </symbol>
+    <symbol id="ic-menu" viewBox="0 0 24 24">
+      <line x1="4" y1="7" x2="20" y2="7"></line>
+      <line x1="4" y1="12" x2="20" y2="12"></line>
+      <line x1="4" y1="17" x2="20" y2="17"></line>
+    </symbol>
+    <symbol id="ic-close" viewBox="0 0 24 24">
+      <line x1="6" y1="6" x2="18" y2="18"></line>
+      <line x1="18" y1="6" x2="6" y2="18"></line>
+    </symbol>
+    <symbol id="ic-swords" viewBox="0 0 24 24">
+      <polyline points="14.5 17.5 3 6 3 3 6 3 17.5 14.5"></polyline>
+      <line x1="13" y1="19" x2="19" y2="13"></line>
+      <line x1="16" y1="16" x2="20" y2="20"></line>
+      <line x1="19" y1="21" x2="21" y2="19"></line>
+      <polyline points="14.5 6.5 18 3 21 3 21 6 17.5 9.5"></polyline>
+      <line x1="5" y1="14" x2="9" y2="18"></line>
+      <line x1="7" y1="17" x2="4" y2="20"></line>
+      <line x1="3" y1="19" x2="5" y2="21"></line>
+    </symbol>
+    <symbol id="ic-shield" viewBox="0 0 24 24">
+      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+      <polyline points="9 12 11 14 15 10"></polyline>
+    </symbol>
+    <symbol id="ic-gem" viewBox="0 0 24 24">
+      <polygon points="12 2 20 9 17 21 7 21 4 9 12 2"></polygon>
+      <polyline points="4 9 12 13 20 9"></polyline>
+      <line x1="12" y1="13" x2="12" y2="21"></line>
+    </symbol>
+    <symbol id="ic-mic" viewBox="0 0 24 24">
+      <rect x="9" y="2" width="6" height="12" rx="3"></rect>
+      <path d="M5 10v2a7 7 0 0 0 14 0v-2"></path>
+      <line x1="12" y1="19" x2="12" y2="22"></line>
+      <line x1="8" y1="22" x2="16" y2="22"></line>
+    </symbol>
+    <symbol id="ic-users" viewBox="0 0 24 24">
+      <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+      <circle cx="9" cy="7" r="4"></circle>
+      <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+      <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+    </symbol>
+    <symbol id="ic-layers" viewBox="0 0 24 24">
+      <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+      <polyline points="2 12 12 17 22 12"></polyline>
+      <polyline points="2 17 12 22 22 17"></polyline>
+    </symbol>
+    <symbol id="ic-compass" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="10"></circle>
+      <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+    </symbol>
+    <symbol id="ic-spark" viewBox="0 0 24 24">
+      <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path>
+    </symbol>
+    <symbol id="ic-check" viewBox="0 0 24 24">
+      <polyline points="20 6 9 17 4 12"></polyline>
+    </symbol>
+    <symbol id="ic-alert" viewBox="0 0 24 24">
+      <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+      <line x1="12" y1="9" x2="12" y2="13"></line>
+      <line x1="12" y1="17" x2="12.01" y2="17"></line>
+    </symbol>
+    <symbol id="ic-chevron" viewBox="0 0 24 24">
+      <polyline points="6 9 12 15 18 9"></polyline>
+    </symbol>
+    <symbol id="ic-arrow-up" viewBox="0 0 24 24">
+      <line x1="12" y1="19" x2="12" y2="5"></line>
+      <polyline points="5 12 12 5 19 12"></polyline>
+    </symbol>
+    <symbol id="ic-external" viewBox="0 0 24 24">
+      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+      <polyline points="15 3 21 3 21 9"></polyline>
+      <line x1="10" y1="14" x2="21" y2="3"></line>
+    </symbol>
+  </svg>
 
-  <!-- Маленькие пиксельные партиклы -->
-  <canvas class="particle-canvas" id="particles" aria-hidden="true"></canvas>
-
-  <!-- Прогресс-бар чтения -->
-  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
-
-  <!-- Навигация -->
-  <nav class="main-nav" id="nav">
-    <a href="#top" class="nav-brand">
-      <img src="assets/avatar.jpg?v=3" alt="" class="brand-avatar" width="28" height="28" aria-hidden="true">
-      <span class="brand-text">Opal Land</span>
-    </a>
-    <button class="nav-burger" id="navBurger" aria-label="Открыть меню" aria-expanded="false" aria-controls="navMenu">
-      <span></span><span></span><span></span>
-    </button>
-    <ul class="nav-links" id="navMenu">
-      <li><a href="#season">Сезон 2</a></li>
-      <li><a href="#about">О сервере</a></li>
-      <li><a href="#rules">Правила</a></li>
-      <li><a href="#donate">Донаты</a></li>
-      <li><a href="#join">Как зайти</a></li>
-      <li><a href="#faq">FAQ</a></li>
-      <li><a href="#contacts">Контакты</a></li>
-    </ul>
-    <a href="#join" class="nav-cta">Играть</a>
-  </nav>
-
-  <!-- Герой -->
-  <header class="hero" id="top">
-    <div class="hero-card">
-      <div class="server-status" id="serverStatus" role="status" aria-live="polite">
-        <span class="status-dot status-dot-loading"></span>
-        <span class="status-text">Проверяем статус сервера…</span>
-      </div>
-      <a href="#season" class="season-badge reveal">
-        <span class="season-dot" aria-hidden="true"></span>
-        <span class="season-badge-text">Сезон 2 · новый вайп</span>
+  <!-- Sticky Header -->
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="#top" class="brand" aria-label="Opal Land — на главную">
+        <img src="assets/avatar.jpg" alt="" class="brand-mark" width="34" height="34" aria-hidden="true" />
+        <span class="brand-name" translate="no">Opal Land</span>
       </a>
-      <div class="hero-pretitle">
-        <span class="heart-pulse"><span class="emoji" aria-hidden="true">💗</span></span>
-        уютный Minecraft SMP
-      </div>
-      <h1 class="hero-title">
-        <span class="title-line">Opal</span>
-        <span class="title-line title-line-2">Land</span>
-      </h1>
-      <p class="hero-desc">
-        Чистое выживание без лишнего. Новый сезон — ванильное SMP: только ты, твои друзья
-        и бесконечный кубический мир. Без экономики и читеров — только честная игра
-        в самом мягком и уютном формате.
-      </p>
-      <div class="hero-actions">
-        <a href="#join" class="btn btn-primary">Как зайти</a>
-        <a href="https://t.me/opal_land" target="_blank" class="btn btn-ghost" rel="noopener">Telegram</a>
-      </div>
-      <div class="server-ip-card">
-        <div class="ip-info">
-          <span class="ip-label">IP сервера</span>
-          <span class="ip-value" id="ipValue">opalland.20tps.ru</span>
-        </div>
-        <button class="copy-btn" id="copyIp" data-ip="opalland.20tps.ru" type="button">
-          <span class="copy-icon"><span class="emoji" aria-hidden="true">📋</span></span>
-          <span class="copy-text">Копировать</span>
+
+      <nav aria-label="Основная навигация">
+        <ul class="nav-links">
+          <li><a href="#worlds">Миры</a></li>
+          <li><a href="#relics">Реликвии</a></li>
+          <li><a href="#mechanics">Механики</a></li>
+          <li><a href="#join">Как зайти</a></li>
+          <li><a href="#rules">Правила</a></li>
+          <li><a href="#donate">Поддержка</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button
+          type="button"
+          class="btn btn-secondary btn-nav-copy"
+          data-copy-ip="opalland.20tps.ru"
+          data-default-label="Копировать IP"
+        >
+          <svg class="icon icon-sm" aria-hidden="true"><use href="#ic-copy" /></svg>
+          <span class="copy-label">Копировать IP</span>
+          <span class="status-sep" aria-hidden="true">·</span>
+          <span id="navOnlineCount" class="mono tabular">1.21.11</span>
+        </button>
+
+        <button
+          type="button"
+          class="nav-burger"
+          id="navBurger"
+          aria-label="Открыть меню"
+          aria-expanded="false"
+          aria-controls="mobileDrawer"
+        >
+          <svg class="icon" aria-hidden="true"><use id="navBurgerIcon" href="#ic-menu" /></svg>
         </button>
       </div>
     </div>
   </header>
 
-  <!-- Бегущая лента -->
-  <div class="marquee" aria-hidden="true">
-    <div class="marquee-track">
-      <span>Java 1.21.11</span>
-      <span>чистый SMP</span>
-      <span>милое сообщество</span>
-      <span>анти-чит</span>
-      <span>сезон 2 · вайп</span>
-      <span>ванильное SMP</span>
-      <span>голосовой чат</span>
-      <span>легендарные оружия</span>
-      <span>Java 1.21.11</span>
-      <span>чистый SMP</span>
-      <span>милое сообщество</span>
-      <span>анти-чит</span>
-      <span>сезон 2 · вайп</span>
-      <span>ванильное SMP</span>
-      <span>голосовой чат</span>
-      <span>легендарные оружия</span>
-    </div>
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <nav aria-label="Мобильная навигация">
+      <ul class="mobile-nav-list">
+        <li><a href="#worlds">Два мира: PvP и Safe SMP</a></li>
+        <li><a href="#relics">Кодекс реликвий</a></li>
+        <li><a href="#mechanics">Механики сервера</a></li>
+        <li><a href="#join">Как подключиться</a></li>
+        <li><a href="#rules">Правила</a></li>
+        <li><a href="#donate">Спонсор и титулы</a></li>
+        <li><a href="#faq">Частые вопросы</a></li>
+        <li><a href="#community">Сообщество</a></li>
+      </ul>
+    </nav>
+    <button
+      type="button"
+      class="btn btn-primary"
+      data-copy-ip="opalland.20tps.ru"
+      data-default-label="Скопировать opalland.20tps.ru"
+    >
+      <svg class="icon icon-sm" aria-hidden="true"><use href="#ic-copy" /></svg>
+      <span class="copy-label">Скопировать opalland.20tps.ru</span>
+    </button>
   </div>
 
-  <!-- Сезон 2: анонс нового вайпа -->
-  <section class="section section-season" id="season">
-    <div class="container">
-      <div class="season-hero reveal">
-        <span class="section-tag">новости канала</span>
-        <h2 class="section-title">Сезон 2 — ванильное SMP</h2>
-        <p class="section-subtitle">
-          Мир перерождён: сервер переработан, и новый сезон стартует прямо сейчас.
-          Самое время присоединиться и застать его с самых первых дней!
-        </p>
-      </div>
+  <!-- Main Content -->
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="status-bar" id="statusBar" role="status" aria-live="polite">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="statusText">Проверяем статус сервера…</span>
+            <button
+              type="button"
+              class="status-refresh"
+              id="statusRefresh"
+              aria-label="Обновить статус сервера"
+              title="Обновить статус"
+            >
+              <svg class="icon icon-sm" aria-hidden="true"><use href="#ic-refresh" /></svg>
+            </button>
+          </div>
 
-      <div class="season-grid">
-        <div class="season-card reveal">
-          <div class="feature-icon" aria-hidden="true"><span class="emoji" aria-hidden="true">🌱</span></div>
-          <h3 class="feature-title">Ванильное SMP</h3>
-          <p class="feature-text">
-            Новый сезон без команд <code>/home</code>, <code>/rtp</code> и телепортов.
-            Дороги, вагонетки и лошади вместо варпа — честное выживание, как в старые добрые времена.
-          </p>
-        </div>
-        <div class="season-card reveal">
-          <div class="feature-icon" aria-hidden="true"><span class="emoji" aria-hidden="true">⚔️</span></div>
-          <h3 class="feature-title">Легендарные оружия</h3>
-          <p class="feature-text">
-            Легендарки подтверждали голосованием в канале (71% «да»). Каждого предмета
-            можно скрафтить максимум две штуки — гонка за рецептами начинается со старта сезона.
-          </p>
-        </div>
-        <div class="season-card reveal">
-          <div class="feature-icon" aria-hidden="true"><span class="emoji" aria-hidden="true">🌍</span></div>
-          <h3 class="feature-title">Свежий мир</h3>
-          <p class="feature-text">
-            Мир только что перегенерирован: нет ни одной постройки, а все игроки
-            начинают с нуля. Равные условия для каждого — успей застать старт сезона.
-          </p>
-        </div>
-      </div>
+          <h1>Два мира.<br />Семь реликвий.<br />Честный SMP.</h1>
 
-      <div class="season-cta reveal">
-        <a href="https://t.me/opal_land" target="_blank" class="btn btn-primary" rel="noopener">Следить за новостями в Telegram</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- О сервере -->
-  <section class="section" id="about">
-    <div class="container">
-      <div class="section-header reveal">
-        <span class="section-tag">о сервере</span>
-        <h2 class="section-title">Здесь нет лишнего,<br>только майнкрафт</h2>
-        <p class="section-subtitle">
-          Мы сделали сервер для тех, кто скучал по настоящему выживанию.
-          Без донат-валют, без экономики, без громких ивентов и без гриндеров, ломающих баланс.
-        </p>
-      </div>
-
-      <div class="features">
-        <div class="feature-card reveal">
-          <div class="feature-icon" aria-hidden="true"><span class="emoji" aria-hidden="true">🌸</span></div>
-          <h3 class="feature-title">Чистый SMP</h3>
-          <p class="feature-text">
-            Никакой экономики и донат-валют. В новом сезоне — ванильное выживание
-            без <code>/home</code>, <code>/rtp</code> и телепортов, а города и торговля
-            строятся на доверии и договорённостях.
+          <p class="hero-lead">
+            <strong translate="no">Opal&nbsp;Land</strong> — сервер выживания на
+            Java&nbsp;<span class="mono" translate="no">1.21.11</span> без pay-to-win и обязательной лицензии.
+            Выбирай свой ритм прямо в хабе: жёсткий <span translate="no">PvP&nbsp;SMP</span> без телепортов
+            или спокойный <span translate="no">Safe&nbsp;SMP</span> для строительства и общения в голосовом чате.
           </p>
-        </div>
 
-        <div class="feature-card reveal">
-          <div class="feature-icon" aria-hidden="true"><span class="emoji" aria-hidden="true">🛡️</span></div>
-          <h3 class="feature-title">Сборка античитов</h3>
-          <p class="feature-text">
-            Наш античит настроен так жёстко, что ловит даже самые незаметные читы
-            с максимальным легит-режимом. Играй честно и спи спокойно.
-          </p>
-        </div>
-
-        <div class="feature-card reveal">
-          <div class="feature-icon" aria-hidden="true"><span class="emoji" aria-hidden="true">🎙️</span></div>
-          <h3 class="feature-title">Simple Voice Chat</h3>
-          <p class="feature-text">
-            Голосовое общение прямо в игре. Обсуждай планы, шути во время копания
-            или просто болтай с соседями в голос — всё это делает игру уютнее.
-          </p>
-        </div>
-
-        <div class="feature-card reveal">
-          <div class="feature-icon" aria-hidden="true"><span class="emoji" aria-hidden="true">🌿</span></div>
-          <h3 class="feature-title">Предзагруженный мир</h3>
-          <p class="feature-text">
-            Мир прогружен заранее, поэтому исследование не вызывает лагов,
-            а пинг остаётся комфортным даже в напряжённых моментах.
-          </p>
-        </div>
-
-        <div class="feature-card reveal">
-          <div class="feature-icon" aria-hidden="true"><span class="emoji" aria-hidden="true">🏠</span></div>
-          <h3 class="feature-title">Уютная атмосфера</h3>
-          <p class="feature-text">
-            Мы ценим вежливость и помощь новичкам. На сервере не кричат,
-            не гриферят ради токсика и не мешают другим строить.
-          </p>
-        </div>
-
-        <div class="feature-card reveal">
-          <div class="feature-icon" aria-hidden="true"><span class="emoji" aria-hidden="true">🗺️</span></div>
-          <h3 class="feature-title">Защита координат</h3>
-          <p class="feature-text">
-            При логине ты появляешься на спавне, а только потом возвращаешься
-            в точку выхода. Твоя база в безопасности.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Большая карточка "почему мы" -->
-  <section class="section section-soft" id="why">
-    <div class="container">
-      <div class="big-card reveal">
-        <div class="big-card-content">
-          <span class="section-tag">почему мы</span>
-          <h2 class="section-title big-title">Доброе комьюнити</h2>
-          <p class="section-subtitle big-subtitle">
-            Opal Land — это не просто сервер, а маленькое дружное сообщество.
-            Здесь помогают новичкам, делятся ресурсами, вместе строят города
-            и весело проводят время. Админ всегда на связи и прислушивается к мнению игроков,
-            поэтому каждый может повлиять на будущее сервера.
-          </p>
-          <div class="stat-row">
-            <div class="stat-item">
-              <span class="stat-number">1.21.11</span>
-              <span class="stat-label">рекомендуемая версия</span>
+          <div class="ip-bar">
+            <div class="ip-bar-meta">
+              <span class="ip-bar-label">Адрес сервера · Java 1.21.11 (работает с 1.21+)</span>
+              <span class="ip-bar-address" translate="no">opalland.20tps.ru</span>
             </div>
-            <div class="stat-item">
-              <span class="stat-number">SMP</span>
-              <span class="stat-label">чистое выживание</span>
-            </div>
-            <div class="stat-item">
-              <span class="stat-number">0</span>
-              <span class="stat-label">P2W преимуществ</span>
+            <button
+              type="button"
+              class="btn btn-primary"
+              data-copy-ip="opalland.20tps.ru"
+              data-default-label="Копировать IP"
+            >
+              <svg class="icon icon-sm" aria-hidden="true"><use href="#ic-copy" /></svg>
+              <span class="copy-label">Копировать IP</span>
+            </button>
+          </div>
+
+          <div class="hero-cta-row">
+            <a href="#join" class="btn btn-secondary">Инструкция по входу</a>
+            <a href="https://t.me/opal_land" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
+              <span>Telegram-канал</span>
+              <svg class="icon icon-sm" aria-hidden="true"><use href="#ic-external" /></svg>
+            </a>
+            <a href="https://discord.gg/sgVRyRgncg" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
+              <span>Discord</span>
+              <svg class="icon icon-sm" aria-hidden="true"><use href="#ic-external" /></svg>
+            </a>
+          </div>
+        </div>
+
+        <aside class="hero-panel" aria-label="Ключевые параметры сервера">
+          <div class="hero-crest-row">
+            <img
+              src="assets/avatar.jpg"
+              alt="Герб сервера Opal Land с кристаллами опала"
+              class="hero-crest-img"
+              width="82"
+              height="82"
+              fetchpriority="high"
+            />
+            <div class="hero-crest-meta">
+              <div class="hero-crest-title" translate="no">Opal Land</div>
+              <div class="hero-crest-sub">Сезон 2 · Ядро <span translate="no">Purpur</span>&nbsp;<span class="mono" translate="no">1.21.11</span></div>
             </div>
           </div>
-        </div>
-        <div class="big-card-art card-image" aria-hidden="true">
-          <img src="assets/how-to-join.png?v=3" alt="Мем про доброе комьюнити" loading="lazy" decoding="async" width="352" height="136">
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- Правила -->
-  <section class="section" id="rules">
-    <div class="container">
-      <div class="section-header reveal">
-        <span class="section-tag">правила</span>
-        <h2 class="section-title">Просто не будь...</h2>
-        <p class="section-subtitle">Мы не любим длинные своды правил. Достаточно быть вежливым и честным.</p>
-      </div>
-
-      <div class="rules-grid">
-        <div class="rule-card reveal">
-          <span class="rule-num">01</span>
-          <h3>Без читов и багов</h3>
-          <p>Античит всё равно поймает, а админ может забанить вручную. Зачем себе портить игру?</p>
-        </div>
-        <div class="rule-card reveal">
-          <span class="rule-num">02</span>
-          <h3>Без гриферства</h3>
-          <p>Не трогай чужие постройки, сундуки и фермы без разрешения. Уважай труд других.</p>
-        </div>
-        <div class="rule-card reveal">
-          <span class="rule-num">03</span>
-          <h3>Без токсика</h3>
-          <p>Маты, оскорбления, травля и провокации — не сюда. Мы за уют и комфорт.</p>
-        </div>
-        <div class="rule-card reveal">
-          <span class="rule-num">04</span>
-          <h3>Без спам-рекламы</h3>
-          <p>В чате игры и в голосе — реклама других проектов запрещена.</p>
-        </div>
-        <div class="rule-card reveal">
-          <span class="rule-num">05</span>
-          <h3>Слушай администрацию</h3>
-          <p>Админ решает спорные ситуации и имеет право на окончательное слово.</p>
-        </div>
-        <div class="rule-card reveal">
-          <span class="rule-num">06</span>
-          <h3>Играй ради фана</h3>
-          <p>Главное — хорошее настроение. Не забывай, что это всего лишь игра :)</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Как зайти -->
-  <section class="section section-cta" id="join">
-    <div class="container">
-      <div class="section-header reveal">
-        <span class="section-tag">как зайти</span>
-        <h2 class="section-title">Начни своё путешествие</h2>
-        <p class="section-subtitle">Четыре простых шага — и ты уже строишь свой первый дом в Opal Land.</p>
-      </div>
-
-      <div class="join-flow">
-        <div class="flow-line" aria-hidden="true"></div>
-        <div class="steps">
-          <div class="step reveal">
-            <div class="step-number">1</div>
-            <div class="step-icon"><span class="emoji" aria-hidden="true">⬇️</span></div>
-            <h3>Установи Minecraft</h3>
-            <p>Java Edition версия <strong>1.21.11</strong>. С 1.21+ тоже работает, но все фичи доступны на 1.21.11.</p>
-          </div>
-          <div class="step reveal">
-            <div class="step-number">2</div>
-            <div class="step-icon"><span class="emoji" aria-hidden="true">🎙️</span></div>
-            <h3>Simple Voice Chat</h3>
-            <p>Добавь мод <strong>Simple Voice Chat</strong> для голосового общения в игре. Без мода сервер тоже работает.</p>
-          </div>
-          <div class="step reveal">
-            <div class="step-number">3</div>
-            <div class="step-icon"><span class="emoji" aria-hidden="true">📋</span></div>
-            <h3>Добавь адрес</h3>
-            <p>В мультиплеере добавь сервер с адресом <strong class="ip-highlight">opalland.20tps.ru</strong>.</p>
-          </div>
-          <div class="step reveal">
-            <div class="step-number">4</div>
-            <div class="step-icon"><span class="emoji" aria-hidden="true">✨</span></div>
-            <h3>Играй!</h3>
-            <p>Заходи на сервер, появляйся на спавне и отправляйся в свою точку. Добро пожаловать!</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="join-card reveal">
-        <div class="join-card-left">
-          <span class="join-badge"><span class="emoji" aria-hidden="true">🎮</span> IP сервера</span>
-          <div class="join-ip">opalland.20tps.ru</div>
-          <p class="join-meta">Java Edition · версия 1.21+ · рекомендуемая 1.21.11</p>
-        </div>
-        <button class="copy-btn copy-btn-big" id="copyIpBig" data-ip="opalland.20tps.ru" type="button">
-          <span class="copy-icon"><span class="emoji" aria-hidden="true">📋</span></span>
-          <span class="copy-text">Копировать IP</span>
-        </button>
-      </div>
-    </div>
-  </section>
-
-  <!-- Донаты -->
-  <section class="section section-donate" id="donate">
-    <div class="container">
-      <div class="section-header reveal">
-        <span class="section-tag">поддержать сервер</span>
-        <h2 class="section-title">Стань спонсором</h2>
-        <p class="section-subtitle">Одна привилегия — простая, честная и без pay-to-win. Все средства идут на развитие сервера.</p>
-      </div>
-
-      <div class="donate-single">
-        <div class="donate-card donate-card-featured reveal">
-          <div class="donate-header">
-            <span class="donate-badge">Единственная привилегия</span>
-            <h3 class="donate-tier">Спонсор</h3>
-            <p class="donate-desc">Поддержи сервер и получи удобные команды</p>
-          </div>
-          <div class="donate-price">
-            <span class="price-amount">699 ₽</span>
-            <span class="price-note">навсегда</span>
-          </div>
-          <div class="donate-price-alt">
-            <span>или 399 ₽ / месяц</span>
-          </div>
-          <ul class="donate-commands">
-            <li><code>/hat</code> — надеть блок на голову</li>
-            <li><code>/clear</code> — очистить инвентарь</li>
-            <li><code>/weather</code> — управление погодой</li>
-            <li><code>/suicide</code> — умереть</li>
-            <li><code>/crawl</code> — ползти на четвереньках</li>
+          <ul class="hero-facts">
+            <li>
+              <svg class="icon fact-icon fact-icon-pvp" aria-hidden="true"><use href="#ic-swords" /></svg>
+              <div><strong translate="no">PvP SMP:</strong> чистый хардкор, только <code class="cmd cmd-pvp" translate="no">/msg</code>, <code class="cmd cmd-pvp" translate="no">/r</code> и <code class="cmd cmd-pvp" translate="no">/hub</code> (5с), без телепортов и донат-утилит.</div>
+            </li>
+            <li>
+              <svg class="icon fact-icon" aria-hidden="true"><use href="#ic-shield" /></svg>
+              <div><strong translate="no">Safe SMP:</strong> мирный режим без PvP, доступны <code class="cmd" translate="no">/sethome</code>, <code class="cmd" translate="no">/home</code>, <code class="cmd" translate="no">/tpa</code> и <code class="cmd" translate="no">/sit</code>.</div>
+            </li>
+            <li>
+              <svg class="icon fact-icon fact-icon-sand" aria-hidden="true"><use href="#ic-gem" /></svg>
+              <div><strong>4 легендарки + 3 сферы:</strong> строгий лимит 3 крафта на каждое легендарное оружие.</div>
+            </li>
+            <li>
+              <svg class="icon fact-icon" aria-hidden="true"><use href="#ic-mic" /></svg>
+              <div><strong translate="no">Simple Voice Chat:</strong> голосовой чат в игре, кланы, <span translate="no">mcMMO</span> и 3D-ресурс-пак.</div>
+            </li>
           </ul>
-          <div class="donate-includes sponsor-perk">
-            <span><span class="emoji" aria-hidden="true">⚡</span> Ускоренная поддержка — приоритетный ответ администрации</span>
-          </div>
-        </div>
+        </aside>
       </div>
+    </section>
 
-      <div class="donate-purchase reveal">
-        <div class="purchase-body">
-          <span class="purchase-icon"><span class="emoji" aria-hidden="true">💬</span></span>
+    <!-- 1. WORLDS COMPARISON -->
+    <section class="section" id="worlds">
+      <div class="container">
+        <div class="section-head section-head-split">
           <div>
-            <h3>Как купить?</h3>
-            <p>Для покупки любой привилегии или услуги пиши администратору <strong>@Phant0mNight</strong> в Telegram.</p>
+            <h2>Два мира — один сервер</h2>
+          </div>
+          <p>
+            Из стартового хаба открыты два полностью самостоятельных режима у NPC с отдельными инвентарями.
+            Переключайся между ними в любой момент — прогресс каждого мира хранится отдельно.
+          </p>
+        </div>
+
+        <div class="worlds-mobile-tabs" role="group" aria-label="Выбор мира для просмотра">
+          <button type="button" class="world-tab-btn" data-world-switch="both" aria-pressed="true">Оба</button>
+          <button type="button" class="world-tab-btn" data-world-switch="pvp" aria-pressed="false" translate="no">PvP SMP</button>
+          <button type="button" class="world-tab-btn" data-world-switch="safe" aria-pressed="false" translate="no">Safe SMP</button>
+        </div>
+
+        <div class="worlds-split" id="worldsSplit">
+          <article class="world-pane world-pane-pvp" data-world-pane="pvp">
+            <div class="world-pane-head">
+              <div>
+                <h3 translate="no">PvP SMP</h3>
+              </div>
+              <span class="world-badge world-badge-pvp">
+                <svg class="icon icon-sm" aria-hidden="true"><use href="#ic-swords" /></svg>
+                <span data-world-badge="pvp">Чистый хардкор</span>
+              </span>
+            </div>
+            <p data-world-tagline="pvp">
+              Ванильное выживание без костылей: без /home, /tpa, /rtp и /kit — только дороги, кланы и охота за реликвиями.
+            </p>
+            <ul class="world-points" data-world-points="pvp">
+              <li>
+                <svg class="icon icon-sm" aria-hidden="true"><use href="#ic-check" /></svg>
+                <div><strong>Минимум команд:</strong> только /msg, /r, кланы и голосовой чат.</div>
+              </li>
+            </ul>
+          </article>
+
+          <article class="world-pane world-pane-safe" data-world-pane="safe">
+            <div class="world-pane-head">
+              <div>
+                <h3 translate="no">Safe SMP</h3>
+              </div>
+              <span class="world-badge world-badge-safe">
+                <svg class="icon icon-sm" aria-hidden="true"><use href="#ic-shield" /></svg>
+                <span data-world-badge="safe">Мирное выживание</span>
+              </span>
+            </div>
+            <p data-world-tagline="safe">
+              Уютный мир для больших строек, ферм, совместных городов и спокойной игры без риска PvP или потери базы.
+            </p>
+            <ul class="world-points" data-world-points="safe">
+              <li>
+                <svg class="icon icon-sm" aria-hidden="true"><use href="#ic-check" /></svg>
+                <div><strong>Комфортная навигация:</strong> работают /sethome, /home, /tpa, /spawn и /sit.</div>
+              </li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="matrix-wrap">
+          <table class="compare-table">
+            <caption class="sr-only">Сравнение режимов PvP SMP и Safe SMP на сервере Opal Land</caption>
+            <thead>
+              <tr>
+                <th scope="col">Параметр</th>
+                <th scope="col" class="col-pvp" translate="no">PvP SMP</th>
+                <th scope="col" class="col-safe" translate="no">Safe SMP</th>
+              </tr>
+            </thead>
+            <tbody id="worldsMatrixBody">
+              <tr>
+                <td>PvP между игроками</td>
+                <td>Включено (анти-релог в бою)</td>
+                <td>Отключено</td>
+              </tr>
+              <tr>
+                <td>Телепорты</td>
+                <td>Запрещены — только дороги и порталы</td>
+                <td>Доступны (/sethome, /home, /tpa, /spawn)</td>
+              </tr>
+              <tr>
+                <td>Инвентарь</td>
+                <td>Отдельный</td>
+                <td>Отдельный</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. SIGNATURE SHOWCASE: RELIC CODEX (4 Legendaries + 3 Spheres) -->
+    <section class="section" id="relics">
+      <div class="container">
+        <div class="section-head section-head-split">
+          <div>
+            <h2>Кодекс реликвий</h2>
+          </div>
+          <p>
+            Четыре легендарных оружия с активными способностями и три пассивных сферы для левой руки.
+            Выбери артефакт, чтобы посмотреть характеристики, перезарядку и зачарования.
+          </p>
+        </div>
+
+        <div class="relics-toolbar">
+          <div class="relic-filters" role="group" aria-label="Фильтр реликвий">
+            <button type="button" class="filter-chip" data-relic-filter="all" aria-pressed="true">Все (7)</button>
+            <button type="button" class="filter-chip" data-relic-filter="legendary" aria-pressed="false">Легендарки (4)</button>
+            <button type="button" class="filter-chip" data-relic-filter="sphere" aria-pressed="false">Сферы (3)</button>
+          </div>
+          <div class="relic-limit-note">
+            <svg class="icon icon-sm" aria-hidden="true"><use href="#ic-gem" /></svg>
+            <span>Лимит каждой легендарки: 3 создания на сервер</span>
           </div>
         </div>
-        <a href="https://t.me/Phant0mNight" target="_blank" class="btn btn-primary" rel="noopener">Написать @Phant0mNight</a>
-      </div>
 
-      <div class="section-header reveal" style="margin-top:60px;">
-        <span class="section-tag">услуги</span>
-        <h2 class="section-title">Титулы</h2>
-        <p class="section-subtitle">Персональные титулы, которые отображаются рядом с твоим ником.</p>
-      </div>
-
-      <div class="services-grid">
-        <div class="service-card reveal">
-          <div class="service-icon"><span class="emoji" aria-hidden="true">🏷️</span></div>
-          <h3 class="service-name">Готовый титул</h3>
-          <p class="service-desc">Выбери один из готовых титулов: <span class="title-example">"67"</span>, <span class="title-example">"+rep"</span> или <span class="title-example">"грифер"</span>.</p>
-          <div class="service-price">49 ₽ <span>за титул</span></div>
-        </div>
-        <div class="service-card reveal">
-          <div class="service-icon"><span class="emoji" aria-hidden="true">✍️</span></div>
-          <h3 class="service-name">Свой титул</h3>
-          <p class="service-desc">Придумай свой уникальный титул. Модерация оставляет право отказать в неподобающем тексте.</p>
-          <div class="service-price">199 ₽ <span>за титул</span></div>
+        <div class="codex-shell">
+          <div class="codex-list" id="codexList" role="tablist" aria-label="Список реликвий Opal Land">
+            <!-- Populated by js/relics.js -->
+          </div>
+          <div class="codex-stage" id="codexStage" role="tabpanel" tabindex="0">
+            <noscript>
+              <p>Включите JavaScript для интерактивного просмотра 4 легендарок (Ледяная Скорбь, Молот Бури, Клинок Рагнарёка, Пожиратель Душ — лимит 3 на сервер) и 3 сфер для левой руки (Изумрудная, Обсидиановая, Водная).</p>
+            </noscript>
+          </div>
         </div>
       </div>
+    </section>
 
-      <div class="donate-notice fanpay-notice reveal">
-        <p><span class="emoji" aria-hidden="true">🔒</span> Все донаты оформляются и покупаются через <strong><a href="https://funpay.com/users/17411240/" target="_blank" rel="noopener">Funpay</a></strong> в целях безопасности.</p>
+    <!-- 3. SERVER MECHANICS BENTO -->
+    <section class="section" id="mechanics">
+      <div class="container">
+        <div class="section-head">
+          <h2>Что работает под капотом</h2>
+          <p>
+            Сервер собран вокруг честного геймплея без лишнего мусора: только те системы, которые делают выживание живее.
+          </p>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bento-card bento-card-wide">
+            <div class="bento-icon" aria-hidden="true">
+              <svg class="icon" aria-hidden="true"><use href="#ic-mic" /></svg>
+            </div>
+            <h3 translate="no">Simple Voice Chat</h3>
+            <p>
+              Пространственный голосовой чат прямо внутри Minecraft. Слышно соседей в радиусе 48 блоков,
+              есть шёпот и закрытые голосовые группы для кланов и походов в шахту. Мод необязателен, но с ним игра ощущается совсем иначе.
+            </p>
+            <div class="bento-meta-row">
+              <span class="meta-chip">Дальность 48 блоков</span>
+              <span class="meta-chip">Голосовые группы</span>
+              <span class="meta-chip">Клавиша V в игре</span>
+            </div>
+          </article>
+
+          <article class="bento-card bento-card-mid">
+            <div class="bento-icon bento-icon-sand" aria-hidden="true">
+              <svg class="icon" aria-hidden="true"><use href="#ic-users" /></svg>
+            </div>
+            <h3>Кланы и RPG-навыки</h3>
+            <p>
+              Объединяйся с друзьями через <span translate="no">ClansLite</span> и прокачивай профессии в
+              <span translate="no">mcMMO</span> — от шахтёрства и лесорубства до фехтования и акробатики.
+            </p>
+            <div class="bento-meta-row">
+              <span class="meta-chip" translate="no">ClansLite</span>
+              <span class="meta-chip" translate="no">mcMMO</span>
+              <span class="meta-chip" translate="no">GSit</span>
+            </div>
+          </article>
+
+          <article class="bento-card">
+            <div class="bento-icon" aria-hidden="true">
+              <svg class="icon" aria-hidden="true"><use href="#ic-layers" /></svg>
+            </div>
+            <h3>Кастомный ресурс-пак</h3>
+            <p>
+              Автоматически подгружается при входе и добавляет 3D-модели всех легендарных оружий, сфер и аккуратный интерфейс сервера.
+            </p>
+          </article>
+
+          <article class="bento-card">
+            <div class="bento-icon" aria-hidden="true">
+              <svg class="icon" aria-hidden="true"><use href="#ic-compass" /></svg>
+            </div>
+            <h3>Защита координат и античит</h3>
+            <p>
+              При авторизации ты появляешься в безопасном хабе, а затем возвращаешься на свою позицию.
+              Античит и защита сида мира (<span translate="no">AntiSeedCracker</span>) берегут честную игру.
+            </p>
+          </article>
+
+          <article class="bento-card">
+            <div class="bento-icon bento-icon-sand" aria-hidden="true">
+              <svg class="icon" aria-hidden="true"><use href="#ic-spark" /></svg>
+            </div>
+            <h3>Живой ландшафт и торговля</h3>
+            <p>
+              Улучшенная генерация мира (<span translate="no">TerraformGenerator</span>), предпрогруженные чанки без лагов
+              и обмен ресурсами через торговцев и доверие между игроками — без виртуальных монет.
+            </p>
+          </article>
+        </div>
       </div>
+    </section>
 
-      <div class="donate-notice reveal">
-        <p><span class="emoji" aria-hidden="true">⚠️</span> Во время PvP все команды привилегий отключены, чтобы free-to-play игрокам не было слишком тяжело.</p>
+    <!-- 4. HOW TO JOIN & SIMPLE VOICE CHAT GUIDE -->
+    <section class="section" id="join">
+      <div class="container">
+        <div class="section-head">
+          <h2>Как подключиться за пару минут</h2>
+          <p>
+            Лицензия не требуется. Следуй четырём шагам — и через минуту ты уже выбираешь портал в хабе <span translate="no">Opal&nbsp;Land</span>.
+          </p>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card">
+            <span class="step-num">1</span>
+            <h3>Установи Java&nbsp;1.21.11</h3>
+            <p>
+              Подойдёт любой Java-лаунчер. Сервер пускает с <span class="mono">1.21+</span>, но именно на
+              <span class="mono">1.21.11</span> корректно работают все текстуры и механики.
+            </p>
+          </article>
+
+          <article class="step-card">
+            <span class="step-num">2</span>
+            <h3>Добавь IP и включи пакеты</h3>
+            <p>
+              В сетевой игре добавь адрес <code class="cmd" translate="no">opalland.20tps.ru</code> и в свойствах сервера выбери
+              «Наборы ресурсов: Вкл» — так корректно загрузятся модели легендарок.
+            </p>
+          </article>
+
+          <article class="step-card">
+            <span class="step-num">3</span>
+            <h3>Поставь Voice Chat</h3>
+            <p>
+              Опционально, но очень советуем: скачай мод <span translate="no">Simple Voice Chat</span> под свой загрузчик (Fabric / NeoForge / Forge 1.21.11).
+            </p>
+            <div class="step-links">
+              <a href="https://modrinth.com/plugin/simple-voice-chat" target="_blank" rel="noopener noreferrer" class="inline-link">Modrinth</a>
+              <a href="https://www.curseforge.com/minecraft/mc-mods/simple-voice-chat" target="_blank" rel="noopener noreferrer" class="inline-link">CurseForge</a>
+            </div>
+          </article>
+
+          <article class="step-card">
+            <span class="step-num">4</span>
+            <h3>Зарегистрируйся и выбери мир</h3>
+            <p>
+              При первом входе задай пароль командой <code class="cmd" translate="no">/register</code>,
+              при желании поставь скин через <code class="cmd" translate="no">/skin</code> и выбери у NPC в хабе
+              <span translate="no">PvP&nbsp;SMP</span> или <span translate="no">Safe&nbsp;SMP</span>.
+            </p>
+          </article>
+        </div>
+
+        <div class="join-bottom-panel">
+          <div class="ip-bar" style="max-width:none;">
+            <div class="ip-bar-meta">
+              <span class="ip-bar-label">Готово к подключению · Java 1.21.11 · Без лицензии</span>
+              <span class="ip-bar-address" translate="no">opalland.20tps.ru</span>
+            </div>
+            <button
+              type="button"
+              class="btn btn-primary"
+              data-copy-ip="opalland.20tps.ru"
+              data-default-label="Копировать IP"
+            >
+              <svg class="icon icon-sm" aria-hidden="true"><use href="#ic-copy" /></svg>
+              <span class="copy-label">Копировать IP</span>
+            </button>
+          </div>
+
+          <details class="troubleshoot-box">
+            <summary>
+              <span>Шпаргалка: если не грузится ресурс-пак, не работает голос или просит пароль</span>
+              <span class="faq-chevron" aria-hidden="true">
+                <svg class="icon icon-sm"><use href="#ic-chevron" /></svg>
+              </span>
+            </summary>
+            <div class="troubleshoot-body">
+              <div class="troubleshoot-item">
+                <h4>Не пускает из-за ресурс-пака</h4>
+                <p>
+                  В списке серверов выдели <span translate="no">Opal Land</span> → «Редактировать» → «Наборы ресурсов: Вкл».
+                  Если загрузка всё равно обрывается, напиши в Telegram — пришлём свежее зеркало пака.
+                </p>
+              </div>
+              <div class="troubleshoot-item">
+                <h4>Перечёркнутый значок Voice Chat</h4>
+                <p>
+                  Проверь, что версия мода совпадает с <span class="mono">1.21.11</span>, нажми <span class="mono">V</span> в игре
+                  и выбери микрофон. Если UDP-трафик режет VPN, попробуй отключить его на время игры.
+                </p>
+              </div>
+              <div class="troubleshoot-item">
+                <h4>Как войти без лицензии</h4>
+                <p>
+                  При первом заходе напиши в чат <code class="cmd" translate="no">/register пароль пароль</code>, при следующих —
+                  <code class="cmd" translate="no">/login пароль</code>. Не используй пароли от других сайтов.
+                </p>
+              </div>
+            </div>
+          </details>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- FAQ -->
-  <section class="section section-faq" id="faq">
-    <div class="container">
-      <div class="section-header reveal">
-        <span class="section-tag">вопросы и ответы</span>
-        <h2 class="section-title">Частые вопросы</h2>
-        <p class="section-subtitle">Не нашёл ответ? Пиши администратору или в Telegram-канал.</p>
+    <!-- 5. RULES -->
+    <section class="section" id="rules">
+      <div class="container">
+        <div class="section-head">
+          <h2>Правила без воды</h2>
+          <p>
+            Пять базовых принципов, чтобы на сервере хотелось оставаться, плюс чёткое разделение между двумя мирами.
+          </p>
+        </div>
+
+        <div class="rules-layout">
+          <ol class="rules-list" id="rulesList">
+            <li class="rule-row">
+              <span class="rule-index tabular">01</span>
+              <div>
+                <h3>Честная игра без читов и эксплойтов</h3>
+                <p>Запрещены чит-клиенты, X-Ray, автокликеры и намеренный абуз багов или дюпов.</p>
+              </div>
+            </li>
+          </ol>
+
+          <aside class="rules-aside" aria-label="Отличия правил по мирам">
+            <div class="rules-world-card rules-world-card-pvp">
+              <span class="world-badge world-badge-pvp" translate="no">PvP SMP</span>
+              <h3>Правила боевого мира</h3>
+              <p id="ruleWorldPvp">
+                В PvP SMP разрешены сражения между игроками и клановые конфликты, но читы, выход из боя (анти-релог) и бессмысленная токсичность запрещены.
+              </p>
+            </div>
+
+            <div class="rules-world-card rules-world-card-safe">
+              <span class="world-badge world-badge-safe" translate="no">Safe SMP</span>
+              <h3>Правила мирного мира</h3>
+              <p id="ruleWorldSafe">
+                В Safe SMP категорически запрещён гриф, кража из чужих сундуков и помехи строительству. Все действия пишутся в CoreProtect.
+              </p>
+            </div>
+          </aside>
+        </div>
       </div>
+    </section>
 
-      <div class="faq-list">
-        <details class="faq-item reveal">
-          <summary>
-            <span>Что нового в Сезоне 2?</span>
-            <span class="faq-arrow" aria-hidden="true">→</span>
-          </summary>
-          <div class="faq-body">
-            <p>Новый сезон уже идёт: ванильное SMP без <code>/home</code>, <code>/rtp</code>
-            и телепортов, обновлённые легендарные оружия (максимум 2 крафта каждого) и полностью свежий мир.
-            Что меняется дальше — всегда анонсируем в <a href="https://t.me/opal_land" target="_blank" rel="noopener">Telegram-канале</a>.</p>
+    <!-- 6. SUPPORT / SPONSOR & TITLES -->
+    <section class="section" id="donate">
+      <div class="container">
+        <div class="section-head">
+          <h2>Поддержка сервера без pay-to-win</h2>
+          <p>
+            Одна прозрачная привилегия и косметические титулы. Все средства идут на оплату хостинга и развитие проекта.
+          </p>
+        </div>
+
+        <div class="support-layout">
+          <article class="sponsor-card">
+            <div class="world-pane-head">
+              <div>
+                <h3 id="sponsorTitle">Привилегия «Спонсор»</h3>
+                <p id="sponsorDesc" style="margin-top:6px;">Единственная привилегия проекта — для поддержки хостинга и бытового удобства в Safe SMP. Ноль влияния на баланс PvP.</p>
+              </div>
+              <span class="world-badge world-badge-safe">0% P2W</span>
+            </div>
+
+            <div class="sponsor-price-row">
+              <span class="price-main tabular" id="sponsorPriceForever">699&nbsp;₽</span>
+              <span class="price-sub">навсегда &nbsp;·&nbsp; или <strong id="sponsorPriceMonth" style="color:var(--ink-pearl);">399&nbsp;₽&nbsp;/&nbsp;мес</strong></span>
+            </div>
+
+            <ul class="sponsor-cmds" id="sponsorCmds">
+              <li><code class="cmd" translate="no">/hat</code> <span>— надеть любой блок на голову</span></li>
+              <li><code class="cmd" translate="no">/clear</code> <span>— быстро очистить инвентарь</span></li>
+              <li><code class="cmd" translate="no">/weather</code> <span>— переключить погоду</span></li>
+              <li><code class="cmd" translate="no">/suicide</code> <span>— мгновенно возродиться</span></li>
+              <li><code class="cmd" translate="no">/crawl</code> <span>— ползать на четвереньках</span></li>
+            </ul>
+
+            <p id="sponsorPerk" style="font-size:var(--text-sm);color:var(--opal-emerald-bright);font-weight:600;">
+              + Приоритетная поддержка — быстрый ответ администрации по вопросам и тикетам.
+            </p>
+
+            <div class="notice-strip">
+              <svg class="icon icon-sm" aria-hidden="true"><use href="#ic-alert" /></svg>
+              <div id="sponsorPvpNotice">
+                Во время боя и в мире PvP SMP все спонсорские утилиты отключены: у free-to-play и спонсоров полностью равные условия.
+              </div>
+            </div>
+          </article>
+
+          <div class="titles-column">
+            <div id="titlesList" style="display:grid;gap:16px;">
+              <article class="title-tier">
+                <div class="title-tier-head">
+                  <h3>Готовый титул</h3>
+                  <span class="title-price tabular">49&nbsp;₽</span>
+                </div>
+                <p>Персональный тег рядом с твоим ником в чате и списке игроков.</p>
+                <div class="title-examples">
+                  <span class="title-chip">«67»</span>
+                  <span class="title-chip">«+rep»</span>
+                  <span class="title-chip">«грифер»</span>
+                </div>
+              </article>
+
+              <article class="title-tier">
+                <div class="title-tier-head">
+                  <h3>Свой уникальный титул</h3>
+                  <span class="title-price tabular">199&nbsp;₽</span>
+                </div>
+                <p>Придумай собственный текст рядом с ником. Проходит быструю проверку модерации на адекватность.</p>
+              </article>
+            </div>
+
+            <div class="purchase-box">
+              <div>
+                <h3 style="font-size:1.06rem;margin-bottom:6px;">Как безопасно оформить</h3>
+                <p style="font-size:var(--text-sm);">
+                  Напиши администратору <strong translate="no">@Phant0mNight</strong> в Telegram — сделка проводится через
+                  <strong>FunPay</strong> с защитой покупателя.
+                </p>
+              </div>
+              <div class="purchase-actions">
+                <a href="https://t.me/Phant0mNight" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                  <span>Написать @Phant0mNight</span>
+                  <svg class="icon icon-sm" aria-hidden="true"><use href="#ic-external" /></svg>
+                </a>
+                <a href="https://funpay.com/users/17411240/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+                  <span>Профиль FunPay</span>
+                  <svg class="icon icon-sm" aria-hidden="true"><use href="#ic-external" /></svg>
+                </a>
+              </div>
+            </div>
           </div>
-        </details>
-        <details class="faq-item reveal">
-          <summary>
-            <span>Какая версия Minecraft нужна?</span>
-            <span class="faq-arrow" aria-hidden="true">→</span>
-          </summary>
-          <div class="faq-body">
-            <p>Java Edition 1.21.11 — рекомендуемая. Сервер также работает на 1.21+,
-            но все фичи гарантированно доступны именно на 1.21.11.</p>
-          </div>
-        </details>
-        <details class="faq-item reveal">
-          <summary>
-            <span>Обязателен ли мод Simple Voice Chat?</span>
-            <span class="faq-arrow" aria-hidden="true">→</span>
-          </summary>
-          <div class="faq-body">
-            <p>Нет, без мода сервер отлично работает. Но с ним можно общаться голосом прямо в игре —
-            это заметно уютнее.</p>
-          </div>
-        </details>
-        <details class="faq-item reveal">
-          <summary>
-            <span>Есть ли экономика или донат-валюта?</span>
-            <span class="faq-arrow" aria-hidden="true">→</span>
-          </summary>
-          <div class="faq-body">
-            <p>Нет. Opal Land — чистый SMP: никакой виртуальной экономики, магазинов за реальные деньги
-            или платных преимуществ в PvP. Всё честно.</p>
-          </div>
-        </details>
-        <details class="faq-item reveal">
-          <summary>
-            <span>Что даёт привилегия «Спонсор»?</span>
-            <span class="faq-arrow" aria-hidden="true">→</span>
-          </summary>
-          <div class="faq-body">
-            <p>Удобные бытовые команды (/hat, /weather, /crawl и другие) и приоритетная поддержка.
-            Во время PvP все команды привилегий отключаются, чтобы сохранять честную игру.</p>
-          </div>
-        </details>
-        <details class="faq-item reveal">
-          <summary>
-            <span>Как часто бывают вайпы?</span>
-            <span class="faq-arrow" aria-hidden="true">→</span>
-          </summary>
-          <div class="faq-body">
-            <p>Вайпы редкие и уютные — только когда мир действительно исчерпал себя.
-            Сезон 2 только что стартовал со свежим миром. Даты всегда анонсируются заранее в Telegram-канале.</p>
-          </div>
-        </details>
-        <details class="faq-item reveal">
-          <summary>
-            <span>Меня обидели / зарейдили базу. Что делать?</span>
-            <span class="faq-arrow" aria-hidden="true">→</span>
-          </summary>
-          <div class="faq-body">
-            <p>Пиши администратору <a href="https://t.me/Phant0mNight" target="_blank" rel="noopener">@Phant0mNight</a> в Telegram —
-            приложи скриншоты или видео, разберёмся. Читеров и гриферов банит античит и администрация.</p>
-          </div>
-        </details>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Контакты -->
-  <section class="section section-contacts" id="contacts">
-    <div class="container">
-      <div class="section-header reveal">
-        <span class="section-tag">контакты</span>
-        <h2 class="section-title">Оставайся с нами</h2>
-        <p class="section-subtitle">Присоединяйся к сообществу — здесь мы делимся новостями, анонсируем вайпы и просто болтаем.</p>
+    <!-- 7. FAQ -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-head">
+          <h2>Частые вопросы</h2>
+          <p>
+            Короткие ответы на главные вопросы перед заходом. Если чего-то не нашёл — спрашивай в Telegram или Discord.
+          </p>
+        </div>
+
+        <div class="faq-list" id="faqList">
+          <details class="faq-item" open>
+            <summary>
+              <span>Нужна ли лицензия Minecraft, чтобы зайти?</span>
+              <span class="faq-chevron" aria-hidden="true"><svg class="icon icon-sm"><use href="#ic-chevron" /></svg></span>
+            </summary>
+            <div class="faq-answer">
+              <p>Нет, лицензия не обязательна. Сервер работает на Java 1.21.11 с регистрацией через /register.</p>
+            </div>
+          </details>
+        </div>
       </div>
+    </section>
 
-      <div class="contacts">
-        <a href="https://t.me/opal_land" target="_blank" class="contact-card reveal" rel="noopener">
-          <span class="contact-emoji"><span class="emoji" aria-hidden="true">✈️</span></span>
-          <div class="contact-body">
-            <h3>Telegram-канал</h3>
-            <p>Новости, вайпы и обновления</p>
-          </div>
-          <span class="contact-arrow">→</span>
-        </a>
-        <a href="https://discord.gg/sgVRyRgncg" target="_blank" class="contact-card reveal" rel="noopener">
-          <span class="contact-emoji"><span class="emoji" aria-hidden="true">💬</span></span>
-          <div class="contact-body">
-            <h3>Discord-сервер</h3>
-            <p>Голосовые лобби и общение</p>
-          </div>
-          <span class="contact-arrow">→</span>
-        </a>
-        <a href="https://t.me/Phant0mNight" target="_blank" class="contact-card reveal" rel="noopener">
-          <span class="contact-emoji"><span class="emoji" aria-hidden="true">👑</span></span>
-          <div class="contact-body">
-            <h3>Администратор</h3>
-            <p>Вопросы и предложения</p>
-          </div>
-          <span class="contact-arrow">→</span>
-        </a>
+    <!-- 8. COMMUNITY -->
+    <section class="section" id="community">
+      <div class="container">
+        <div class="section-head">
+          <h2>Сообщество и связь</h2>
+          <p>
+            Анонсы обновлений, голосования по новым механикам, поиск тиммейтов в клан и прямая связь с админом.
+          </p>
+        </div>
+
+        <div class="community-grid">
+          <a href="https://t.me/opal_land" target="_blank" rel="noopener noreferrer" class="community-card">
+            <div class="community-card-body">
+              <span class="community-handle" translate="no">@opal_land</span>
+              <h3>Telegram-канал</h3>
+              <p>Новости сезона, патчноуты, голосования игроков и важные объявления.</p>
+            </div>
+            <svg class="icon" aria-hidden="true"><use href="#ic-external" /></svg>
+          </a>
+
+          <a href="https://discord.gg/sgVRyRgncg" target="_blank" rel="noopener noreferrer" class="community-card">
+            <div class="community-card-body">
+              <span class="community-handle" translate="no">discord.gg/sgVRyRgncg</span>
+              <h3>Discord-сервер</h3>
+              <p>Голосовые каналы, поиск напарников, скриншоты построек и общение.</p>
+            </div>
+            <svg class="icon" aria-hidden="true"><use href="#ic-external" /></svg>
+          </a>
+
+          <a href="https://t.me/Phant0mNight" target="_blank" rel="noopener noreferrer" class="community-card">
+            <div class="community-card-body">
+              <span class="community-handle" translate="no">@Phant0mNight</span>
+              <h3>Администратор</h3>
+              <p>Жалобы на гриферов и читеров, предложения по серверу и покупка доната.</p>
+            </div>
+            <svg class="icon" aria-hidden="true"><use href="#ic-external" /></svg>
+          </a>
+        </div>
       </div>
+    </section>
+  </main>
 
-      <div class="contact-footer reveal">
-        <p>Мы всегда рады новым друзьям и хорошим идеям <span class="emoji" aria-hidden="true">💗</span></p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Футер -->
+  <!-- Footer -->
   <footer class="site-footer">
-    <div class="footer-inner">
-      <div class="footer-logo">
-        <img src="assets/avatar.jpg?v=3" alt="" class="footer-avatar" width="24" height="24" aria-hidden="true">
-        <span>Opal Land</span>
+    <div class="container footer-inner">
+      <div class="footer-meta">
+        <a href="#top" class="brand">
+          <img src="assets/avatar.jpg" alt="" class="brand-mark" width="28" height="28" aria-hidden="true" />
+          <span class="brand-name" translate="no">Opal Land</span>
+        </a>
+        <p class="footer-disclaimer">
+          Java 1.21.11 · <span class="mono" translate="no">opalland.20tps.ru</span> · Не связано с Mojang Studios или Microsoft.
+        </p>
       </div>
-      <p class="footer-desc">Уютный Minecraft SMP. Java 1.21.11. Чистое выживание без экономики.</p>
+
       <div class="footer-links">
-        <a href="https://t.me/opal_land" target="_blank" rel="noopener">Telegram</a>
-        <a href="https://discord.gg/sgVRyRgncg" target="_blank" rel="noopener">Discord</a>
-        <a href="https://t.me/Phant0mNight" target="_blank" rel="noopener">Админ</a>
+        <a href="#worlds">Миры</a>
+        <a href="#relics">Реликвии</a>
+        <a href="#join">Как зайти</a>
+        <a href="#rules">Правила</a>
+        <a href="https://t.me/opal_land" target="_blank" rel="noopener noreferrer">Telegram</a>
+        <a href="https://discord.gg/sgVRyRgncg" target="_blank" rel="noopener noreferrer">Discord</a>
       </div>
-      <p class="footer-copy">Не связано с Mojang Studios или Microsoft.</p>
     </div>
   </footer>
 
-  <button class="scroll-top" id="scrollTop" aria-label="Наверх" title="Наверх">
-    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-      <line x1="12" y1="19" x2="12" y2="5"></line>
-      <polyline points="5 12 12 5 19 12"></polyline>
-    </svg>
+  <!-- Scroll to Top -->
+  <button type="button" class="scroll-top" id="scrollTop" aria-label="Наверх" title="Наверх">
+    <svg class="icon" aria-hidden="true"><use href="#ic-arrow-up" /></svg>
   </button>
 
-  <script src="js/main.js" defer></script>
+  <!-- Toast & Screen-Reader Live Region -->
+  <div class="toast" id="toast" aria-hidden="true"></div>
+  <div class="sr-only" id="liveAnnouncer" role="status" aria-live="polite"></div>
+
+  <script type="module" src="js/main.js"></script>
 </body>
 </html>
