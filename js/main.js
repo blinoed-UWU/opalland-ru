@@ -1,350 +1,225 @@
-/* ==========================================================================
-   OPAL LAND — Main App Bootstrap
-   Wires Copy-IP (rapid-click safe + aria-live), Mobile Drawer (focus trap,
-   inert background, icon toggle), Scroll-Spy, dynamic hydration from data.js.
-   ========================================================================== */
+import { SERVER, WORLDS, RELICS, RULES, SPONSOR, FAQ_ITEMS } from './data.js';
 
-import { SERVER, RULES, SPONSOR, FAQ_ITEMS } from './data.js';
-import { initServerStatus } from './status.js';
-import { initWorlds } from './worlds.js';
-import { initRelicsCodex } from './relics.js';
+const spritePath = (id) => `assets/sprites/${id}.png`;
 
-const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-/* --------------------------------------------------------------------------
-   Copy IP micro-interaction + accessible toast & screen-reader live region
-   -------------------------------------------------------------------------- */
-function initCopyIp() {
-  const toast = document.getElementById('toast');
-  const live = document.getElementById('liveAnnouncer');
-  let toastTimer = null;
-
-  function showToast(message) {
-    if (live) {
-      live.textContent = '';
-      requestAnimationFrame(() => {
-        live.textContent = message;
-      });
-    }
-    if (!toast) return;
-    toast.textContent = message;
-    toast.classList.add('is-shown');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toast.classList.remove('is-shown'), 2200);
-  }
-
-  async function copyText(text) {
-    try {
-      await navigator.clipboard.writeText(text);
-      return true;
-    } catch {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.setAttribute('readonly', '');
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.append(ta);
-      ta.select();
-      let ok = false;
-      try {
-        ok = document.execCommand('copy');
-      } catch {
-        ok = false;
-      }
-      ta.remove();
-      return ok;
-    }
-  }
-
-  document.querySelectorAll('[data-copy-ip]').forEach((btn) => {
-    const labelEl = btn.querySelector('.copy-label');
-    if (labelEl && !btn.dataset.defaultLabel) {
-      btn.dataset.defaultLabel = labelEl.textContent.trim();
-    }
-
+/* Copy IP control */
+function initIpCopy() {
+  const buttons = document.querySelectorAll('[data-copy-ip]');
+  buttons.forEach((btn) => {
+    const label = btn.querySelector('.ip-btn-state');
+    const original = label ? label.textContent : 'Копировать';
+    let timer = null;
     btn.addEventListener('click', async () => {
-      const ip = btn.dataset.copyIp || SERVER.ip;
-      const ok = await copyText(ip);
-      const defaultLabel = btn.dataset.defaultLabel || 'Копировать IP';
-
-      btn.classList.add('is-copied');
-      if (labelEl) {
-        labelEl.textContent = ok ? 'Скопировано' : ip;
+      try {
+        await navigator.clipboard.writeText(SERVER.ip);
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = SERVER.ip;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
       }
-      showToast(ok ? `IP ${ip} скопирован в буфер` : `Скопируйте вручную: ${ip}`);
-
-      clearTimeout(btn._copyResetTimer);
-      btn._copyResetTimer = setTimeout(() => {
-        btn.classList.remove('is-copied');
-        if (labelEl) labelEl.textContent = defaultLabel;
-      }, 1900);
+      if (label) {
+        label.textContent = 'Скопировано';
+        clearTimeout(timer);
+        timer = setTimeout(() => { label.textContent = original; }, 2200);
+      }
     });
   });
 }
 
-/* --------------------------------------------------------------------------
-   Mobile Navigation Drawer (focus trap, inert background, Escape, icon swap)
-   -------------------------------------------------------------------------- */
-function initMobileNav() {
-  const burger = document.getElementById('navBurger');
-  const burgerIcon = document.getElementById('navBurgerIcon');
-  const drawer = document.getElementById('mobileDrawer');
-  const mainEl = document.getElementById('main');
-  const footerEl = document.querySelector('.site-footer');
-  const scrollTopEl = document.getElementById('scrollTop');
-  if (!burger || !drawer) return;
-
-  function getTrapFocusable() {
-    const inside = Array.from(
-      drawer.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')
-    );
-    return [burger, ...inside];
-  }
-
-  function setOpen(open, restoreFocus = false) {
-    drawer.classList.toggle('is-open', open);
-    drawer.setAttribute('aria-hidden', String(!open));
-    burger.setAttribute('aria-expanded', String(open));
-    burger.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
-    if (burgerIcon) burgerIcon.setAttribute('href', open ? '#ic-close' : '#ic-menu');
-    document.body.style.overflow = open ? 'hidden' : '';
-
-    [mainEl, footerEl, scrollTopEl].forEach((el) => {
-      if (!el) return;
-      el.inert = open;
+/* Mobile navigation */
+function initNav() {
+  const toggle = document.getElementById('navToggle');
+  const nav = document.getElementById('mainNav');
+  if (!toggle || !nav) return;
+  toggle.addEventListener('click', () => {
+    const open = nav.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', String(open));
+  });
+  nav.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => {
+      nav.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
     });
-
-    if (open) {
-      const firstLink = drawer.querySelector('a[href], button:not([disabled])');
-      if (firstLink) firstLink.focus();
-    } else if (restoreFocus) {
-      burger.focus();
-    }
-  }
-
-  burger.addEventListener('click', () => {
-    const willOpen = !drawer.classList.contains('is-open');
-    setOpen(willOpen, !willOpen);
   });
+}
 
-  drawer.querySelectorAll('a').forEach((link) => {
-    link.addEventListener('click', () => setOpen(false, false));
-  });
+/* Live server status from api.mcstatus.io */
+async function loadStatus() {
+  const dots = document.querySelectorAll('[data-status-dot]');
+  const textEls = document.querySelectorAll('[data-status-text]');
+  const headerEl = document.getElementById('headerStatusText');
 
-  document.addEventListener('keydown', (e) => {
-    if (!drawer.classList.contains('is-open')) return;
-    if (e.key === 'Escape') {
-      e.preventDefault();
-      setOpen(false, true);
+  const setOffline = () => {
+    dots.forEach((d) => { d.classList.remove('online'); d.classList.add('offline'); });
+    textEls.forEach((t) => { t.textContent = 'Статус недоступен'; });
+    if (headerEl) headerEl.textContent = 'Офлайн';
+  };
+
+  try {
+    const res = await fetch(`https://api.mcstatus.io/v2/status/java/${encodeURIComponent(SERVER.ip)}`, {
+      cache: 'no-store',
+    });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const data = await res.json();
+    if (!data.online) {
+      dots.forEach((d) => { d.classList.remove('online'); d.classList.add('offline'); });
+      textEls.forEach((t) => { t.textContent = 'Сервер выключен'; });
+      if (headerEl) headerEl.textContent = 'Офлайн';
       return;
     }
-    if (e.key === 'Tab') {
-      const items = getTrapFocusable();
-      if (!items.length) return;
-      const first = items[0];
-      const last = items[items.length - 1];
-      if (e.shiftKey) {
-        if (document.activeElement === first || !items.includes(document.activeElement)) {
-          e.preventDefault();
-          last.focus();
-        }
-      } else {
-        if (document.activeElement === last || !items.includes(document.activeElement)) {
-          e.preventDefault();
-          first.focus();
-        }
-      }
-    }
-  });
-
-  window.addEventListener('resize', () => {
-    if (window.innerWidth > 1080 && drawer.classList.contains('is-open')) {
-      setOpen(false, false);
-    }
-  });
-}
-
-/* --------------------------------------------------------------------------
-   Scroll-spy via IntersectionObserver (zero layout reads during scroll)
-   -------------------------------------------------------------------------- */
-function initScrollSpy() {
-  const navLinks = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'));
-  if (!navLinks.length || !('IntersectionObserver' in window)) return;
-
-  const map = new Map();
-  navLinks.forEach((link) => {
-    const id = link.getAttribute('href').slice(1);
-    const sec = document.getElementById(id);
-    if (sec) map.set(sec, link);
-  });
-
-  const observer = new IntersectionObserver(
-    (entries) => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        navLinks.forEach((l) => l.removeAttribute('aria-current'));
-        const active = map.get(entry.target);
-        if (active) active.setAttribute('aria-current', 'location');
-      }
-    },
-    { rootMargin: '-25% 0px -65% 0px', threshold: 0 }
-  );
-
-  map.forEach((_link, sec) => observer.observe(sec));
-}
-
-/* --------------------------------------------------------------------------
-   Scroll to Top Button
-   -------------------------------------------------------------------------- */
-function initScrollTop() {
-  const btn = document.getElementById('scrollTop');
-  if (!btn) return;
-
-  const sentinel = document.getElementById('topSentinel');
-  if (sentinel && 'IntersectionObserver' in window) {
-    const io = new IntersectionObserver(
-      (entries) => {
-        btn.classList.toggle('is-visible', !entries[0].isIntersecting);
-      },
-      { threshold: 0 }
-    );
-    io.observe(sentinel);
+    const online = data.players?.online ?? 0;
+    const max = data.players?.max ?? SERVER.maxPlayers;
+    dots.forEach((d) => { d.classList.remove('offline'); d.classList.add('online'); });
+    textEls.forEach((t) => { t.textContent = `Онлайн: ${online} / ${max}`; });
+    if (headerEl) headerEl.textContent = `${online} / ${max}`;
+  } catch {
+    setOffline();
   }
-
-  btn.addEventListener('click', () => {
-    window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
-  });
 }
 
-/* --------------------------------------------------------------------------
-   Hydrate Rules, Sponsor, Titles & FAQ from data.js (single source of truth)
-   -------------------------------------------------------------------------- */
-function renderDynamicLists() {
-  const rulesList = document.getElementById('rulesList');
-  if (rulesList) {
-    rulesList.replaceChildren();
-    RULES.global.forEach((rule) => {
-      const li = document.createElement('li');
-      li.className = 'rule-row';
-      li.innerHTML = `
-        <span class="rule-index tabular">${rule.num}</span>
-        <div>
-          <h3>${rule.title}</h3>
-          <p>${rule.text}</p>
+/* Worlds comparison table */
+function renderWorlds() {
+  const tbody = document.getElementById('worldsTableBody');
+  if (!tbody) return;
+  tbody.innerHTML = WORLDS.matrix.map((row) => `
+    <tr>
+      <td>${row.feature}</td>
+      <td>${row.pvp}</td>
+      <td>${row.safe}</td>
+    </tr>
+  `).join('');
+}
+
+/* Relic Codex inspector */
+function renderRelics() {
+  const listEl = document.getElementById('relicList');
+  const detailEl = document.getElementById('relicDetail');
+  if (!listEl || !detailEl) return;
+
+  let activeId = RELICS[0].id;
+
+  const drawDetail = (relic) => {
+    detailEl.innerHTML = `
+      <div class="relic-detail-top">
+        <div class="relic-hero-box">
+          <img class="relic-sprite" src="${spritePath(relic.id)}" alt="${relic.name}" width="48" height="48" />
         </div>
-      `;
-      rulesList.append(li);
-    });
-  }
+        <div>
+          <h3 class="relic-title">${relic.name}</h3>
+          <p class="relic-subtitle">${relic.baseItem}</p>
+        </div>
+      </div>
+      <p class="relic-lore">${relic.lore}</p>
+      <div class="ability-box">
+        <div class="ability-meta">
+          <span class="ability-name">${relic.ability.trigger}: ${relic.ability.name}</span>
+          <span class="ability-cd">Откат: ${relic.ability.cooldown}</span>
+        </div>
+        <p class="ability-desc">${relic.ability.description}</p>
+      </div>
+      <dl class="relic-specs">
+        ${relic.stats.map((s) => `
+          <div class="spec-row">
+            <dt>${s.label}</dt>
+            <dd>${s.value}</dd>
+          </div>
+        `).join('')}
+      </dl>
+      <div class="relic-enchants">
+        ${relic.enchants.map((e) => `<span class="chip">${e}</span>`).join('')}
+      </div>
+      <p class="relic-note">${relic.note}</p>
+    `;
+  };
 
-  const rulePvp = document.getElementById('ruleWorldPvp');
-  const ruleSafe = document.getElementById('ruleWorldSafe');
-  if (rulePvp) rulePvp.textContent = RULES.worldNotes.pvp;
-  if (ruleSafe) ruleSafe.textContent = RULES.worldNotes.safe;
+  const drawList = () => {
+    listEl.innerHTML = RELICS.map((r) => `
+      <button type="button" class="relic-item" role="tab" aria-selected="${r.id === activeId}" data-relic-id="${r.id}">
+        <span class="relic-thumb">
+          <img class="relic-sprite" src="${spritePath(r.id)}" alt="" width="24" height="24" />
+        </span>
+        <span class="relic-item-text">
+          <span class="relic-item-name">${r.name}</span>
+          <span class="relic-item-kind">${r.shortKind}, лимит ${r.craftLimit}</span>
+        </span>
+      </button>
+    `).join('');
 
-  const sponsorTitle = document.getElementById('sponsorTitle');
-  const sponsorDesc = document.getElementById('sponsorDesc');
-  const sponsorPriceForever = document.getElementById('sponsorPriceForever');
-  const sponsorPriceMonth = document.getElementById('sponsorPriceMonth');
-  const sponsorPerk = document.getElementById('sponsorPerk');
-  const sponsorPvpNotice = document.getElementById('sponsorPvpNotice');
-
-  if (sponsorTitle) sponsorTitle.textContent = `Привилегия «${SPONSOR.name}»`;
-  if (sponsorDesc) sponsorDesc.textContent = SPONSOR.description;
-  if (sponsorPriceForever) sponsorPriceForever.textContent = SPONSOR.priceForever;
-  if (sponsorPriceMonth) sponsorPriceMonth.textContent = SPONSOR.priceMonth;
-  if (sponsorPerk) sponsorPerk.textContent = `+ ${SPONSOR.perk}`;
-  if (sponsorPvpNotice) sponsorPvpNotice.textContent = SPONSOR.pvpNotice;
-
-  const sponsorCmds = document.getElementById('sponsorCmds');
-  if (sponsorCmds) {
-    sponsorCmds.replaceChildren();
-    SPONSOR.commands.forEach((item) => {
-      const li = document.createElement('li');
-      const code = document.createElement('code');
-      code.className = 'cmd';
-      code.setAttribute('translate', 'no');
-      code.textContent = item.cmd;
-      const span = document.createElement('span');
-      span.textContent = `— ${item.desc}`;
-      li.append(code, span);
-      sponsorCmds.append(li);
-    });
-  }
-
-  const titlesList = document.getElementById('titlesList');
-  if (titlesList) {
-    titlesList.replaceChildren();
-    SPONSOR.titles.forEach((tier) => {
-      const art = document.createElement('article');
-      art.className = 'title-tier';
-
-      const head = document.createElement('div');
-      head.className = 'title-tier-head';
-      const h3 = document.createElement('h3');
-      h3.textContent = tier.name;
-      const price = document.createElement('span');
-      price.className = 'title-price tabular';
-      price.textContent = tier.price;
-      head.append(h3, price);
-
-      const desc = document.createElement('p');
-      desc.textContent = tier.desc;
-
-      art.append(head, desc);
-
-      if (tier.examples?.length) {
-        const ex = document.createElement('div');
-        ex.className = 'title-examples';
-        tier.examples.forEach((txt) => {
-          const chip = document.createElement('span');
-          chip.className = 'title-chip';
-          chip.textContent = txt;
-          ex.append(chip);
+    listEl.querySelectorAll('[data-relic-id]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeId = btn.dataset.relicId;
+        listEl.querySelectorAll('[data-relic-id]').forEach((b) => {
+          b.setAttribute('aria-selected', String(b.dataset.relicId === activeId));
         });
-        art.append(ex);
-      }
-
-      titlesList.append(art);
+        const found = RELICS.find((x) => x.id === activeId);
+        if (found) drawDetail(found);
+      });
     });
+  };
+
+  drawList();
+  drawDetail(RELICS[0]);
+}
+
+/* Support commands & titles */
+function renderSupport() {
+  const cmdEl = document.getElementById('sponsorCommands');
+  if (cmdEl) {
+    cmdEl.innerHTML = SPONSOR.commands.map((c) => `
+      <li><code>${c.cmd}</code><span>${c.desc}</span></li>
+    `).join('');
   }
-
-  const faqList = document.getElementById('faqList');
-  if (faqList) {
-    faqList.replaceChildren();
-    FAQ_ITEMS.forEach((item, idx) => {
-      const details = document.createElement('details');
-      details.className = 'faq-item';
-      if (idx === 0) details.open = true;
-
-      const summary = document.createElement('summary');
-      const qSpan = document.createElement('span');
-      qSpan.textContent = item.q;
-      const chev = document.createElement('span');
-      chev.className = 'faq-chevron';
-      chev.setAttribute('aria-hidden', 'true');
-      chev.innerHTML = `<svg class="icon icon-sm"><use href="#ic-chevron"/></svg>`;
-      summary.append(qSpan, chev);
-
-      const ans = document.createElement('div');
-      ans.className = 'faq-answer';
-      const p = document.createElement('p');
-      p.textContent = item.a;
-      ans.append(p);
-
-      details.append(summary, ans);
-      faqList.append(details);
-    });
+  const titlesEl = document.getElementById('titlesList');
+  if (titlesEl) {
+    titlesEl.innerHTML = SPONSOR.titles.map((t) => `
+      <div class="title-row">
+        <div class="title-head">
+          <span class="title-name">${t.name}</span>
+          <span class="title-price">${t.price}</span>
+        </div>
+        <p class="world-desc">${t.desc}</p>
+      </div>
+    `).join('');
   }
 }
 
-document.addEventListener('DOMContentLoaded', () => {
-  renderDynamicLists();
-  initCopyIp();
-  initMobileNav();
-  initScrollSpy();
-  initScrollTop();
-  initServerStatus();
-  initWorlds();
-  initRelicsCodex();
-});
+/* Rules & FAQ */
+function renderRulesAndFaq() {
+  const rulesEl = document.getElementById('rulesList');
+  if (rulesEl) {
+    rulesEl.innerHTML = RULES.global.map((r, i) => `
+      <li class="rule-item">
+        <span class="rule-num">${i + 1}</span>
+        <div>
+          <h3 class="rule-title">${r.title}</h3>
+          <p class="rule-text">${r.text}</p>
+        </div>
+      </li>
+    `).join('');
+  }
+  const faqEl = document.getElementById('faqList');
+  if (faqEl) {
+    faqEl.innerHTML = FAQ_ITEMS.map((item, idx) => `
+      <details class="faq-item"${idx === 0 ? ' open' : ''}>
+        <summary>
+          <span>${item.q}</span>
+          <span class="faq-plus" aria-hidden="true">+</span>
+        </summary>
+        <p class="faq-answer">${item.a}</p>
+      </details>
+    `).join('');
+  }
+}
+
+initIpCopy();
+initNav();
+renderWorlds();
+renderRelics();
+renderSupport();
+renderRulesAndFaq();
+loadStatus();

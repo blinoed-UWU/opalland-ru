@@ -1,64 +1,26 @@
-/* ==========================================================================
-   OPAL LAND — Base Styles, Typography, Accessibility & Background Atmosphere
-   ========================================================================== */
-
-*,
-*::before,
-*::after {
+*, *::before, *::after {
   box-sizing: border-box;
 }
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--header-h) + 20px);
-  overflow-x: clip;
-  background-color: var(--bg-abyss);
+  scroll-padding-top: calc(var(--header-h) + 24px);
   -webkit-text-size-adjust: 100%;
-}
-
-@media (pointer: fine) {
-  html {
-    overscroll-behavior-y: none;
-  }
 }
 
 body {
   margin: 0;
-  min-height: 100vh;
+  background-color: var(--bg);
+  color: var(--ink);
   font-family: var(--font-body);
   font-size: var(--text-base);
-  line-height: 1.62;
-  color: var(--ink-pearl);
-  background-color: var(--bg-abyss);
-  background-image:
-    radial-gradient(64rem 42rem at 8% -4%, rgba(52, 211, 153, 0.11), transparent 62%),
-    radial-gradient(52rem 36rem at 92% 10%, rgba(165, 180, 252, 0.08), transparent 58%),
-    radial-gradient(48rem 32rem at 76% 62%, rgba(244, 93, 120, 0.05), transparent 64%),
-    linear-gradient(180deg, #071314 0%, #091719 52%, #071314 100%);
-  background-attachment: scroll;
-  overflow-x: clip;
+  font-weight: 400;
+  line-height: 1.55;
+  overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
-  -webkit-tap-highlight-color: rgba(94, 234, 212, 0.18);
 }
 
-/* Subtle faceted crystalline grid overlay — static, zero GPU churn */
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  opacity: 0.24;
-  background-image:
-    linear-gradient(rgba(94, 234, 212, 0.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(94, 234, 212, 0.06) 1px, transparent 1px);
-  background-size: 64px 64px;
-  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 0%, transparent 80%);
-  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 0%, transparent 80%);
-}
-
-img,
-svg {
+img, svg {
   display: block;
   max-width: 100%;
 }
@@ -68,171 +30,77 @@ a {
   text-decoration: none;
 }
 
-button,
-a,
-summary {
-  touch-action: manipulation;
-}
-
 button {
-  font-family: inherit;
+  font: inherit;
   color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
 }
 
-::selection {
-  background: rgba(52, 211, 153, 0.32);
-  color: var(--ink-pearl);
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure {
+  margin: 0;
 }
 
-/* Keyboard focus — WCAG 2.2 AA visible focus ring */
-:focus {
-  outline: none;
+ul, ol {
+  padding: 0;
+  list-style: none;
+}
+
+code, kbd, .mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
 }
 
 :focus-visible {
-  outline: 2px solid var(--opal-emerald-bright);
-  outline-offset: 3px;
-  border-radius: var(--radius-xs);
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
 }
 
-/* Skip link for keyboard and screen-reader users */
 .skip-link {
-  position: fixed;
-  top: -120px;
-  left: var(--space-4);
-  z-index: 500;
-  padding: 12px 18px;
-  border-radius: var(--radius-sm);
-  background: var(--opal-emerald);
-  color: var(--opal-on-emerald);
-  font-weight: 700;
+  position: absolute;
+  left: -9999px;
+  top: var(--s-3);
+  z-index: 100;
+  padding: var(--s-2) var(--s-4);
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-radius: var(--r-sm);
   font-size: var(--text-sm);
-  box-shadow: var(--shadow-card);
-  transition: top var(--dur-fast) var(--ease-out);
+  font-weight: 500;
 }
-
 .skip-link:focus {
-  top: var(--space-4);
+  left: var(--s-4);
 }
 
-/* Screen-reader only utility */
 .sr-only {
   position: absolute;
   width: 1px;
   height: 1px;
-  padding: 0;
   margin: -1px;
+  padding: 0;
   overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
-}
-
-/* Typography hierarchy */
-h1,
-h2,
-h3,
-h4 {
-  margin: 0;
-  font-family: var(--font-display);
-  color: var(--ink-pearl);
-  text-wrap: balance;
-}
-
-h1 {
-  font-size: var(--text-h1);
-  font-weight: 800;
-  line-height: 1.06;
-  letter-spacing: -0.025em;
-}
-
-h2 {
-  font-size: var(--text-h2);
-  font-weight: 700;
-  line-height: 1.16;
-  letter-spacing: -0.02em;
-}
-
-h3 {
-  font-size: var(--text-xl);
-  font-weight: 700;
-  line-height: 1.28;
-  letter-spacing: -0.01em;
-}
-
-p {
-  margin: 0;
-  max-width: 68ch;
-  color: var(--ink-mist);
-}
-
-code,
-.mono {
-  font-family: var(--font-mono);
-  font-variant-numeric: tabular-nums;
-}
-
-.cmd {
-  display: inline-block;
-  padding: 2px 7px;
-  border-radius: var(--radius-xs);
-  font-family: var(--font-mono);
-  font-size: 0.86em;
-  font-weight: 500;
-  color: var(--opal-emerald-bright);
-  background: rgba(52, 211, 153, 0.1);
-  border: 1px solid rgba(94, 234, 212, 0.22);
+  clip-path: inset(50%);
   white-space: nowrap;
 }
 
-.cmd-pvp {
-  color: #fda4af;
-  background: rgba(244, 93, 120, 0.12);
-  border-color: rgba(244, 93, 120, 0.28);
-}
-
-.tabular {
-  font-variant-numeric: tabular-nums;
-}
-
-section[id],
-main[id] {
-  scroll-margin-top: calc(var(--header-h) + 20px);
-}
-
-/* SVG icon defaults */
 .icon {
-  width: 20px;
-  height: 20px;
+  width: 16px;
+  height: 16px;
   flex-shrink: 0;
   fill: none;
   stroke: currentColor;
-  stroke-width: 1.75;
+  stroke-width: 1.5;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 
-.icon-sm {
-  width: 16px;
-  height: 16px;
-}
-
-.icon-lg {
-  width: 24px;
-  height: 24px;
-}
-
-/* Reduced motion — disable all decorative transitions/animations */
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
     transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
   }
 }

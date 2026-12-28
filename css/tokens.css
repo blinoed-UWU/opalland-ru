@@ -1,83 +1,64 @@
-/* ==========================================================================
-   OPAL LAND — Design Tokens ("Deep Opal Cavern")
-   Anchored in the official emerald-obsidian & iridescent opal crystal crest.
-   ========================================================================== */
-
+/* Opal Land — Mineral & Pine Daylight Atlas Tokens */
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 
-  /* Core surfaces */
-  --bg-abyss: #071314;
-  --bg-deep: #0a191b;
-  --surface-basalt: #0e1f21;
-  --surface-elevated: #142a2d;
-  --surface-glass: rgba(10, 25, 27, 0.84);
+  /* Tinted neutral ramp (alpine sage-limestone) */
+  --bg: #eef1ee;
+  --surface: #f8faf8;
+  --surface-alt: #e4e9e5;
+  --ink: #16201b;
+  --ink-2: #44544c;
+  --ink-muted: #5d6e65;
+  --border: rgba(22, 32, 27, 0.10);
+  --border-strong: rgba(22, 32, 27, 0.20);
 
-  /* Borders & crystalline bevels */
-  --border-subtle: rgba(158, 192, 189, 0.14);
-  --border-strong: rgba(94, 234, 212, 0.28);
-  --border-bevel: rgba(241, 248, 247, 0.08);
+  /* Single brand accent + semantic states */
+  --accent: #176b54;
+  --accent-hover: #125643;
+  --accent-soft: rgba(23, 107, 84, 0.09);
+  --accent-ink: #f8faf8;
+  --pvp: #9e2f3c;
+  --pvp-soft: rgba(158, 47, 60, 0.08);
+  --online: #1d7a52;
+  --offline: #8c3f45;
 
-  /* Typography colors (all WCAG AA >= 4.5:1 on surfaces) */
-  --ink-pearl: #f1f8f7;
-  --ink-mist: #9ec0bd;
-  --ink-dim: #7ca3a0;
-
-  /* Brand & semantic accents */
-  --opal-emerald: #34d399;
-  --opal-emerald-bright: #5eead4;
-  --opal-on-emerald: #042019;
-  --opal-sand: #e6d5bc;
-  --opal-violet: #a5b4fc;
-  --opal-prism: linear-gradient(125deg, #5eead4 0%, #a5b4fc 52%, #f9a8d4 100%);
-
-  /* Two-world duality */
-  --pvp-crimson: #f45d78;
-  --pvp-crimson-soft: rgba(244, 93, 120, 0.14);
-  --pvp-crimson-border: rgba(244, 93, 120, 0.34);
-  --safe-emerald-soft: rgba(52, 211, 153, 0.13);
-  --safe-emerald-border: rgba(52, 211, 153, 0.34);
-
-  /* Typography families (100% native Cyrillic) */
-  --font-display: 'Unbounded', system-ui, -apple-system, sans-serif;
+  /* Type */
   --font-body: 'Golos Text', system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Fluid type scale */
-  --text-xs: 0.78rem;
+  /* Scale */
+  --text-xs: 0.75rem;
   --text-sm: 0.875rem;
   --text-base: 1rem;
   --text-lg: 1.125rem;
   --text-xl: clamp(1.25rem, 1.8vw, 1.5rem);
-  --text-h2: clamp(1.6rem, 3vw, 2.35rem);
-  --text-h1: clamp(2rem, 4.2vw, 3.6rem);
+  --text-h2: clamp(1.5rem, 2.6vw, 2rem);
+  --text-h1: clamp(2rem, 4vw, 3.125rem);
 
-  /* Spacing rhythm (8px scale) */
-  --space-1: 4px;
-  --space-2: 8px;
-  --space-3: 12px;
-  --space-4: 16px;
-  --space-5: 24px;
-  --space-6: 32px;
-  --space-7: 48px;
-  --space-8: 72px;
-  --space-section: clamp(64px, 8vw, 108px);
+  /* 4px grid spacing */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 20px;
+  --s-6: 24px;
+  --s-8: 32px;
+  --s-10: 40px;
+  --s-12: 48px;
+  --s-16: 64px;
+  --s-20: 80px;
 
-  /* Geometry */
-  --radius-xs: 6px;
-  --radius-sm: 10px;
-  --radius-md: 16px;
-  --radius-lg: 22px;
-  --radius-pill: 999px;
-  --container: 1180px;
-  --header-h: 72px;
+  /* Nested radii */
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 16px;
+
+  /* Layout */
+  --container: 1120px;
+  --header-h: 64px;
 
   /* Motion */
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --dur-fast: 160ms;
-  --dur-med: 280ms;
-
-  /* Shadows */
-  --shadow-card: 0 20px 48px -28px rgba(0, 0, 0, 0.72);
-  --shadow-glow-emerald: 0 12px 32px -12px rgba(52, 211, 153, 0.42);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 140ms;
+  --dur-med: 240ms;
 }
