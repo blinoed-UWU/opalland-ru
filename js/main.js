@@ -1,4 +1,4 @@
-import { SERVER, WORLDS, RELICS, RULES, SPONSOR, FAQ_ITEMS } from './data.js';
+import { SERVER, WORLDS, FEATURES, BETA_SMP_CONFIG, RELICS, RULES, SPONSOR, FAQ_ITEMS } from './data.js';
 
 const spritePath = (id) => `assets/sprites/${id}.png`;
 
@@ -93,6 +93,42 @@ function renderWorlds() {
       <td>${row.safe}</td>
     </tr>
   `).join('');
+}
+
+/* Live features grid (Update 5.1) */
+function renderFeatures() {
+  const el = document.getElementById('featuresGrid');
+  if (!el) return;
+  el.innerHTML = FEATURES.map((f) => `
+    <article class="world-panel feature-panel">
+      <div class="world-head">
+        <h3 class="feature-title">${f.title}</h3>
+        <span class="world-tag ${f.tagKind}">${f.tag}</span>
+      </div>
+      <p class="world-desc">${f.text}</p>
+      <div class="feature-meta"><code class="inline-code">${f.cmd}</code></div>
+    </article>
+  `).join('');
+}
+
+/* Optional Beta SMP teaser/card — stays hidden while BETA_SMP_CONFIG.publicEnabled is false */
+function renderBetaSlot() {
+  const slot = document.getElementById('betaModeSlot');
+  if (!slot) return;
+  if (!BETA_SMP_CONFIG.publicEnabled) {
+    slot.innerHTML = `<p class="beta-note">Третий режим, ${BETA_SMP_CONFIG.name} (данжи, реликвии, руны, дуэли 1х1, чёрный рынок), сейчас находится в закрытом тестировании.</p>`;
+    return;
+  }
+  slot.innerHTML = `
+    <article class="world-panel beta-launch-card">
+      <div class="world-head">
+        <h3 class="world-name">${BETA_SMP_CONFIG.name}</h3>
+        <span class="world-tag safe">${BETA_SMP_CONFIG.badge}</span>
+      </div>
+      <p class="world-desc">${BETA_SMP_CONFIG.tagline}</p>
+      <ul class="cmd-list">${BETA_SMP_CONFIG.highlights.map((h) => `<li><span>•</span><span>${h}</span></li>`).join('')}</ul>
+    </article>
+  `;
 }
 
 /* Relic Codex inspector */
@@ -219,6 +255,8 @@ function renderRulesAndFaq() {
 initIpCopy();
 initNav();
 renderWorlds();
+renderFeatures();
+renderBetaSlot();
 renderRelics();
 renderSupport();
 renderRulesAndFaq();

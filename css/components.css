@@ -149,6 +149,31 @@
   color: var(--accent);
   background: var(--accent-soft);
 }
+.world-tag.neutral {
+  color: var(--ink-2);
+  background: var(--surface-alt);
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-4);
+}
+
+.feature-title {
+  font-size: var(--text-lg);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.feature-meta {
+  margin-top: auto;
+  padding-top: var(--s-2);
+}
+
+.beta-launch-card {
+  margin-top: var(--s-5);
+}
 
 .world-desc {
   color: var(--ink-2);
@@ -653,6 +678,7 @@
 /* Responsive adjustments */
 @media (max-width: 900px) {
   .worlds-cards,
+  .features-grid,
   .steps-grid,
   .support-grid,
   .rules-faq-grid {
